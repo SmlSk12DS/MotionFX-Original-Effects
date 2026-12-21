@@ -1,0 +1,1 @@
+{"name":"MotionFX1000","outputfilename":"MotionFX1000","frontend:install":"npm install","frontend:build":"npm run build"}
