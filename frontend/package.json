@@ -1,0 +1,4 @@
+{"name":"motionfx","private":true,"type":"module",
+"scripts":{"build":"vite build","validate":"esbuild ../tests/effects/validate.mjs --bundle --platform=node --external:@napi-rs/canvas --outfile=.validate.cjs && node .validate.cjs"},
+"dependencies":{"vue":"^3.5.0"},
+"devDependencies":{"@vitejs/plugin-vue":"^5.2.0","vite":"^6.0.0","@napi-rs/canvas":"^0.1.60"}}

@@ -1,0 +1,15 @@
+// @ts-nocheck
+import {TAU,r,col,box,dot,line,word} from '../canvas'
+export default [
+['DST','Кирпичный обвал',(c,t,p)=>{const s=24*p.z,u=t%3.5;for(let y=0;y<6*p.n;y++)for(let x=0;x<8;x++){const i=y*8+x,d=Math.max(0,u-.4-r(i)*.9);c.save();c.translate(70+x*s+d*(r(i,1)-.5)*60,40+y*s/2+220*d*d);c.rotate(d*(r(i,2)-.5)*8);box(c,-s/2,-s/4,s-2,s/2-2,col(p,40+r(i)*25));c.restore()}}],
+['DST','Разрез клинком',(c,t,p)=>{const u=t%2.5,o=Math.max(0,u-.8)*30*p.n;for(const k of[-1,1]){c.save();c.translate(k*o,k*o*.5);c.beginPath();c.moveTo(0,200);c.lineTo(320,0);c.lineTo(k<0?0:320,k<0?0:200);c.clip();dot(c,160,100,60*p.z,col(p));c.restore()}if(u>.55&&u<.95){const a=(u-.55)*800;line(c,[[a-90,256-a*.625],[a,200-a*.625]],'#fff',3)}}],
+['DST','Трещины от удара',(c,t,p)=>{const g=Math.min(1,(t%3)*1.5);for(let i=0;i<12*p.n;i++){let x=160,y=100,a=i/(12*p.n)*TAU;const q=[[x,y]];for(let j=0;j<8*g;j++){a+=(r(i,j)-.5)*.9;x+=Math.cos(a)*17*p.z;y+=Math.sin(a)*17*p.z;q.push([x,y]);if(j%3==2)line(c,[[x,y],[x+Math.cos(a+1)*20,y+Math.sin(a+1)*20]],col(p,75,.6))}line(c,q,col(p,85),1.5)}}],
+['DST','Распад в пыль',(c,t,p)=>{const u=(t%3.5)*130-30,s=5/p.n;for(let y=10;y<190;y+=s)for(let x=60;x<260;x+=s){if(Math.hypot(x-160,y-100)>60*p.z)continue;const d=Math.max(0,u-(x-100)-r(x,y)*30);box(c,x+d*(.5+r(y,x)),y-d*r(x,y+1),s*.8,s*.8,col(p,60,Math.max(0,1-d/150)))}}],
+['DST','Квадродробление',(c,t,p)=>{const D=1+(t*1.5%4|0),m=2**D,s=130*p.z/m,g=s+Math.sin(t*1.5%1*Math.PI/2)*8*p.n/D;for(let y=0;y<m;y++)for(let x=0;x<m;x++)box(c,160+(x-m/2)*g,100+(y-m/2)*g,s-1,s-1,col(p,40+r(x,y+D)*35))}],
+['DST','Падающие ленты',(c,t,p)=>{const w=12/p.n,u=t%3;for(let x=60;x<260;x+=w){const d=Math.max(0,u-.5-r(x|0)*.8);c.save();c.beginPath();c.rect(x,d*d*180,w-.5,200);c.clip();word(c,col(p),160,100+d*d*180,130*p.z);c.restore()}}],
+['DST','Эрозия',(c,t,p)=>{const u=(t%4)/4;dot(c,160,100,70*p.z,col(p,55));for(let i=0;i<90*p.n;i++){const a=r(i)*TAU,b=r(i,1),R=70*p.z*(1-b*.5),g=Math.max(0,u-b*.7)*60;dot(c,160+Math.cos(a)*R,100+Math.sin(a)*R,g,'#0b0e14')}}],
+['DST','Домино',(c,t,p)=>{const m=12*p.n|0;for(let i=0;i<m;i++){c.save();c.translate(20+i*280/m,160);c.rotate(Math.min(1.1,Math.max(0,(t%3)*6-i*.7)));box(c,-4,-60*p.z,7,60*p.z,col(p,40+i*2));c.restore()}}],
+['DST','Распад колец',(c,t,p)=>{const u=Math.max(0,t%3-.6);c.lineWidth=5;for(let k=1;k<6*p.n;k++)for(let i=0;i<8;i++){const a=i*TAU/8,d=Math.max(0,u-r(i,k));c.strokeStyle=col(p,65,1,k*20);c.beginPath();c.arc(160+Math.cos(a)*d*40,100+Math.sin(a)*d*20+d*d*150,k*14*p.z,a,a+.7);c.stroke()}}],
+['DST','Провал пола',(c,t,p)=>{const s=26*p.z,u=t%3.5;for(let y=-4;y<=4;y++)for(let x=-6;x<=6;x++){const d=Math.max(0,u*3-Math.hypot(x,y)*p.n-r(x,y)),k=1/(1+d*d*.5);box(c,160+x*s*k,100+y*s*k,(s-2)*k,(s-2)*k,col(p,65*k))}}],
+['DST','Разрыв листа',(c,t,p)=>{const u=(1-Math.cos(t*2))*25*p.z,m=12*p.n|0,e=[...Array(m+1)].map((_,i)=>[160+(r(i)-.5)*36,i*200/m]);for(const s of[-1,1]){c.save();c.translate(s*u,0);c.beginPath();c.moveTo(160+s*120,0);e.forEach(v=>c.lineTo(...v));c.lineTo(160+s*120,200);c.clip();box(c,40,30,240,140,col(p,75));word(c,col(p,30));c.restore()}}]
+]
